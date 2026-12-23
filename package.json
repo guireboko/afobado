@@ -1,0 +1,53 @@
+{
+  "name": "afobado",
+  "version": "0.1.0",
+  "description": "Playwright helper that replays one interaction under several fixed response orders and reports the orders that leave the page showing something else.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/guireboko/afobado.git"
+  },
+  "homepage": "https://github.com/guireboko/afobado#readme",
+  "bugs": "https://github.com/guireboko/afobado/issues",
+  "type": "module",
+  "keywords": [
+    "playwright",
+    "race-condition",
+    "out-of-order",
+    "stale-response",
+    "double-submit",
+    "network",
+    "testing"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && playwright test",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "playwright-core": ">=1.49"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.8",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2"
+  }
+}
